@@ -671,16 +671,17 @@ html,.sheet{scrollbar-color:#e9b949 #1d1410}
 #stage.land .box .big{font-size:54px;line-height:1}
 #stage.land .sb{margin-bottom:2px}
 
-/* NFL shield leads the stitched title (Dec 8) */
-.lockup{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:26px}
-.lockup .shield{height:184px;width:auto;flex:none;filter:drop-shadow(6px 7px 0 rgba(0,0,0,.4))}
+/* NFL shield leads the stitched title (Dec 8). Height matches the stitched letters; width always follows
+   the shield's own shape (347 x 480), so it never stretches. */
+.lockup{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:24px}
+#stage .head .lockup .shield{height:146px;width:auto!important;aspect-ratio:347/480;object-fit:contain;flex:none;filter:drop-shadow(6px 7px 0 rgba(0,0,0,.4))}
 #stage #knit{width:auto;height:160px;flex:none}
-#stage.land .lockup{gap:16px;justify-content:flex-start}
-#stage.land .lockup .shield{height:96px}
+#stage.land .lockup{gap:14px;justify-content:flex-start}
+#stage.land .head .lockup .shield{height:73px}
 #stage.land #knit{height:80px}
-#stage.phone .lockup{gap:12px;width:100%}
-#stage.phone .lockup .shield{height:84px}
-#stage.phone #knit{height:auto;width:0;flex:1 1 0;min-width:0;aspect-ratio:838/170}
+#stage.phone .lockup{gap:12px}
+#stage.phone .head .lockup .shield{height:86px}
+#stage.phone #knit{height:98px;width:auto;flex:none}
 </style>
 
 </head><body>
