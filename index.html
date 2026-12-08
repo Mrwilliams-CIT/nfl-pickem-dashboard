@@ -670,6 +670,17 @@ html,.sheet{scrollbar-color:#e9b949 #1d1410}
 #stage.land .wkp span small{font-size:11px}
 #stage.land .box .big{font-size:54px;line-height:1}
 #stage.land .sb{margin-bottom:2px}
+
+/* NFL shield leads the stitched title (Dec 8) */
+.lockup{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:26px}
+.lockup .shield{height:184px;width:auto;flex:none;filter:drop-shadow(6px 7px 0 rgba(0,0,0,.4))}
+#stage #knit{width:auto;height:160px;flex:none}
+#stage.land .lockup{gap:16px;justify-content:flex-start}
+#stage.land .lockup .shield{height:96px}
+#stage.land #knit{height:80px}
+#stage.phone .lockup{gap:12px;width:100%}
+#stage.phone .lockup .shield{height:84px}
+#stage.phone #knit{height:auto;width:0;flex:1 1 0;min-width:0;aspect-ratio:838/170}
 </style>
 
 </head><body>
@@ -932,8 +943,8 @@ function render() {
   $('#app').innerHTML = `
   ${band(bw, bh, 0)}
   <header class="head">
-    <svg id="knit" viewBox="0 0 1000 170" role="img" aria-label="Pick 'Em">${knitTitle()}</svg>
-    <div class="sub"><img src="${LOGO}" alt="NFL"><span>Week ${W} leaderboard</span>${D.pending ? `<em class="fresh">Live: ${D.pending} game${D.pending > 1 ? 's' : ''} left</em>` : isFresh() ? '<em class="fresh">New results</em>' : ''}</div>
+    <div class="lockup"><img class="shield" src="${LOGO}" alt="NFL"><svg id="knit" viewBox="84 0 838 170" role="img" aria-label="Pick 'Em">${knitTitle()}</svg></div>
+    <div class="sub"><span>Week ${W} leaderboard</span>${D.pending ? `<em class="fresh">Live: ${D.pending} game${D.pending > 1 ? 's' : ''} left</em>` : isFresh() ? '<em class="fresh">New results</em>' : ''}</div>
   </header>
 
   <section class="adv" aria-label="Countdown to Christmas break and Christmas">${advent()}</section>
