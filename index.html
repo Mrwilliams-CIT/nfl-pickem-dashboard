@@ -682,6 +682,66 @@ html,.sheet{scrollbar-color:#e9b949 #1d1410}
 #stage.phone .lockup{gap:12px}
 #stage.phone .head .lockup .shield{height:86px}
 #stage.phone #knit{height:98px;width:auto;flex:none}
+
+/* ---- New-week signals (Dec 9): ribbon banner, champ bow, ringed newest light, unwrap moment ---- */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ribbon{position:relative;align-self:stretch;margin:0 -40px;height:78px;display:flex;align-items:center;justify-content:center;gap:22px;
+  background:linear-gradient(180deg,#e0303c,#ad1d2e);box-shadow:inset 0 6px 0 #e9b949,inset 0 -6px 0 #e9b949,inset 0 9px 0 #9a6d12,inset 0 -9px 0 #9a6d12,0 8px 0 rgba(0,0,0,.25)}
+.ribbon span{font-family:var(--display);font-weight:800;font-size:48px;letter-spacing:.06em;text-transform:uppercase;color:#fffaf0;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.ribbon .bow{width:84px;height:56px;flex:none}
+.ribbon.live{background:linear-gradient(180deg,#2f6b4c,#1d4d3a)}
+.cbow{position:absolute;top:-34px;right:18px;z-index:2}
+.cbow .bow{width:120px;height:80px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.3))}
+.bulbs i.nw{margin-left:5px;outline:2.5px solid var(--k-acc);outline-offset:3px}
+#stage.land .ribbon{margin:0 0 0 8px;flex:1;height:58px;gap:12px}
+#stage.land .ribbon span{font-size:30px;white-space:nowrap}
+#stage.land .ribbon .bow{width:54px;height:36px}
+#stage.land .cbow{top:-26px}#stage.land .cbow .bow{width:90px;height:60px}
+#stage.phone .ribbon{margin:0 -16px;height:58px;gap:8px}
+#stage.phone .ribbon span{font-size:24px}
+#stage.phone .ribbon .bow{width:44px;height:30px}
+/* wrapping paper: candy-stripe paper, gold ribbon, bow and gift tag */
+.wrap{position:absolute;inset:0;z-index:20;visibility:hidden;pointer-events:none;overflow:hidden}
+.wrap.shut{visibility:visible;pointer-events:auto;cursor:pointer}
+.wrap .wl,.wrap .wr{position:absolute;top:0;bottom:0;width:50.5%;transition:transform .7s cubic-bezier(.2,.8,.2,1);
+  background:linear-gradient(0deg,transparent calc(46% - 34px),#e9b949 calc(46% - 34px),#e9b949 calc(46% + 34px),transparent calc(46% + 34px)),
+  repeating-linear-gradient(135deg,#c8283c 0 46px,#fffaf0 46px 62px,#c8283c 62px 92px,#1f6b45 92px 100px);box-shadow:0 0 40px rgba(0,0,0,.5)}
+.wrap .wl{left:0;transform:translateX(-101%);border-right:34px solid #e9b949}
+.wrap .wr{right:0;transform:translateX(101%);border-left:34px solid #e9b949}
+.wrap.shut .wl,.wrap.shut .wr{transform:none}
+.wrap.now .wl,.wrap.now .wr,.wrap.now .wtag{transition:none}
+.wrap.open .wl{transform:translateX(-101%);transition:transform .9s cubic-bezier(.6,0,.4,1)}
+.wrap.open .wr{transform:translateX(101%);transition:transform .9s cubic-bezier(.6,0,.4,1)}
+.wtag{position:absolute;left:50%;top:46%;transform:translate(-50%,-30%) scale(.9);opacity:0;transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1);
+  display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none}
+.wtag .wbow .bow{width:300px;height:200px;filter:drop-shadow(0 8px 0 rgba(0,0,0,.3))}
+.wtag b{display:block;margin-top:14px;padding:26px 46px 22px;background:#fffaf0;color:#9e1b2c;border-radius:22px;box-shadow:0 14px 40px rgba(0,0,0,.45),inset 0 0 0 4px #e9b949;
+  font-family:var(--xmas);font-weight:700;font-size:66px;line-height:1.05;max-width:900px}
+.wtag span{margin-top:16px;font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:.12em;text-transform:uppercase;color:#fffaf0;text-shadow:0 3px 8px rgba(0,0,0,.6)}
+.wrap.shut .wtag{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.wrap.open .wtag{opacity:0;transform:translate(-50%,-50%) scale(1.15);transition:opacity .3s,transform .3s}
+#stage.land .wtag b{font-size:54px}
+@media (prefers-reduced-motion:reduce){.wrap{display:none}}
+/* landscape spacing fix (Dec 10): champ cards fit their row and keep clear of the Spotlight */
+#stage.land .board{grid-template-rows:auto auto 178px minmax(0,1fr);row-gap:24px}
+#stage.land .duo2{height:178px}
+#stage.land .lead,#stage.land .wkl{height:178px;box-sizing:border-box;overflow:hidden;padding:16px 22px}
+#stage.land .lead .nm{font-size:42px}#stage.land .lead .nums strong{font-size:58px}#stage.land .lead .nums{margin-top:4px}
+#stage.land .wkl .names{margin-top:4px}#stage.land .wkl .names button{font-size:32px}#stage.land .wkl .sc{font-size:46px}
+#stage.land .cbow{top:-22px}
+#stage.land .duo3{row-gap:24px;min-height:0;grid-template-rows:minmax(150px,1fr) auto}
+#stage.land .duo3 .spot{min-height:0;height:auto}
+#stage.land .qual .rows{margin-top:6px}#stage.land .qual button.row{height:28px}#stage.land .qual{padding:14px 22px}
+/* Evergreen and gold (Dec 10): dark cards are a deep shade of the week's knit, labels are gold,
+   and red is saved for the ribbon, bows, and streak chips so new-week news stands out */
+#stage[data-theme]{--k-dark-k:#e9b949}
+#stage[data-theme="cranberry"]{--k-dark:#5e0f1a}
+#stage[data-theme="pine"]{--k-dark:#0f3326}
+#stage[data-theme="midnight"]{--k-dark:#0c1830}
+#stage[data-theme="cocoa"]{--k-dark:#3a2214}
+.adv,.spot,.wkl,.patch.dk{border-color:rgba(233,185,73,.45)}
+#stage.portrait .duo3{height:208px}
+#stage.portrait .spot .txt{padding-top:6px}
 </style>
 
 </head><body>
@@ -690,6 +750,8 @@ html,.sheet{scrollbar-color:#e9b949 #1d1410}
   <canvas id="fx" width="1080" height="1920" aria-hidden="true"></canvas>
   <main class="board" id="app"></main>
   <canvas id="fx2" aria-hidden="true"></canvas>
+  <div class="wrap" id="wrap" aria-hidden="true"><div class="wl"></div><div class="wr"></div><div class="wtag"><div class="wbow"></div><b id="wtagT"></b><span>Unwrapping the new standings</span></div></div>
+  <div class="sr" aria-live="polite" id="announce"></div>
   <div class="scrim" id="scrim" hidden role="dialog" aria-modal="true" aria-labelledby="pName"><div class="sheet" id="sheet"></div></div>
 </div>
 
@@ -700,6 +762,8 @@ const CONFIG = {
   nameMode: 'full',        // 'full' or 'initial' (First L.)
   slideSeconds: 9,         // spotlight rotation
   idleCloseSeconds: 45,    // player report closes itself after this much quiet time
+  freshDays: 4,            // after new results: ribbon banner, bow, and the unwrap moment, for this many days
+  unwrapMinutes: 5,        // while fresh, the board unwraps again this often
   breakDate: '2026-12-18'  // last school day before Christmas break (the gold star on the advent strip)
 };
 // Live version later: replace with fetch(APPS_SCRIPT_URL).then(r => r.json())
@@ -718,7 +782,7 @@ function season() {
   return {d: dC, dB, dC, stage: 0, phase, today, day: today.getFullYear() * 10000 + (today.getMonth() + 1) * 100 + today.getDate()};
 }
 let SEASON = season();
-function isFresh() { const u = D.updated ? new Date(D.updated) : null; return u && NOW() - u < 48 * 36e5 && NOW() - u > -36e5; }
+function isFresh() { const u = D.updated ? new Date(D.updated) : null; return !!u && NOW() - u < CONFIG.freshDays * 864e5 && NOW() - u > -36e5; }
 
 /* ---------- layout modes: portrait kiosk, landscape, phone ----------
    portrait: 1080x1920 stage scaled to fit (ViewSonic, portrait monitors, upright tablets)
@@ -930,11 +994,13 @@ function advent() {
     return `<div class="door ${c}"${d === d0 ? ' aria-current="date"' : ''}>${d === bd ? STAR : d === 25 ? GIFT : ''}${d}</div>`; }).join('')}</div>`;
 }
 const bulbs = p => { const wk = p.weekly.filter(q => !q.live).slice(-5), up = wk.filter(q => q.c != null && q.c / q.n > q.avg).length, out = wk.filter(q => q.c == null).length;
-  return `<span class="bulbs" role="img" aria-label="Last ${wk.length} weeks: beat the class ${up}, sat out ${out}">${wk.map(q => q.c == null ? '<i class="out"></i>' : `<i class="${q.c / q.n > q.avg ? 'up' : 'dn'}"></i>`).join('')}</span>`; };
+  return `<span class="bulbs" role="img" aria-label="Last ${wk.length} weeks: beat the class ${up}, sat out ${out}">${wk.map(q => q.c == null ? `<i class="out${NEWW && q.w === W ? ' nw' : ''}"></i>` : `<i class="${q.c / q.n > q.avg ? 'up' : 'dn'}${NEWW && q.w === W ? ' nw' : ''}"></i>`).join('')}</span>`; };
 
 /* ---------- board ---------- */
-let FACTS = [];
+const BOW = '<svg class="bow" viewBox="0 0 120 80" aria-hidden="true"><path d="M60 40C40 8 8 6 10 28c2 20 34 18 50 12z" fill="#e9b949" stroke="#9a6d12" stroke-width="4"/><path d="M60 40c20-32 52-34 50-12-2 20-34 18-50 12z" fill="#e9b949" stroke="#9a6d12" stroke-width="4"/><path d="M56 44 36 76l14-4 8 8 4-30zM64 44l20 32-14-4-8 8-4-30z" fill="#d79a2b" stroke="#9a6d12" stroke-width="3"/><rect x="50" y="30" width="20" height="20" rx="6" fill="#f2c14e" stroke="#9a6d12" stroke-width="4"/></svg>';
+let FACTS = [], NEWW = false;
 function render() {
+  NEWW = !D.pending && isFresh();
   $('#stage').dataset.theme = THEME;
   const L = ranked[0]; FACTS = facts();
   const winners = thisWeek.filter(t => t.x.c === topW);
@@ -945,7 +1011,8 @@ function render() {
   ${band(bw, bh, 0)}
   <header class="head">
     <div class="lockup"><img class="shield" src="${LOGO}" alt="NFL"><svg id="knit" viewBox="84 0 838 170" role="img" aria-label="Pick 'Em">${knitTitle()}</svg></div>
-    <div class="sub"><span>Week ${W} leaderboard</span>${D.pending ? `<em class="fresh">Live: ${D.pending} game${D.pending > 1 ? 's' : ''} left</em>` : isFresh() ? '<em class="fresh">New results</em>' : ''}</div>
+    ${D.pending ? `<div class="ribbon live"><span>Week ${W} is live: ${D.pending} game${D.pending > 1 ? 's' : ''} left</span></div>`
+      : NEWW ? `<div class="ribbon">${BOW}<span>${MODE === 'land' ? `Week ${W} is in!` : `Week ${W} results are in!`}</span>${BOW}</div>` : `<div class="sub"><span>Week ${W} leaderboard</span></div>`}
   </header>
 
   <section class="adv" aria-label="Countdown to Christmas break and Christmas">${advent()}</section>
@@ -955,7 +1022,7 @@ function render() {
       <div class="pk">Top of the tree</div><div class="nm">${esc(nm(L))}</div>
       <div class="nums"><strong>${pct(L.c, L.n)}</strong><span>${L.c}/${L.n}</span></div>
     </section>
-    <section class="patch dk wkl" aria-label="${esc(wkLabel)}">
+    <section class="patch dk wkl" aria-label="${esc(wkLabel)}">${NEWW ? `<span class="cbow">${BOW}</span>` : ''}
       <div class="pk">${wkLabel}</div>
       ${winners.length ? `<div class="names n${Math.min(winners.length, 4)}">${winners.map(t => `<button data-id="${t.p.id}">${esc(nm(t.p))}</button>`).join('')}</div>
       <div class="sc">${topW}/${winners[0].x.n}<small>${pct(topW, winners[0].x.n)}</small></div>` : '<div class="names"><span style="font-size:30px">Picks are not in yet</span></div>'}
@@ -1207,6 +1274,25 @@ function animate() {
 
 MODE = ''; fit();
 animate();
+
+/* ---------- the unwrap moment: one short reveal when new results are posted (tap skips it) ---------- */
+let wrapT = [];
+function unwrap(first) {
+  const w = $('#wrap'); if (!w || !NEWW || MODE === 'phone' || !$('#scrim').hidden || document.hidden) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  wrapT.forEach(clearTimeout); wrapT = [];
+  $('#wtagT').textContent = `Week ${W} results are in!`;
+  $('.wtag .wbow').innerHTML = BOW;
+  w.className = 'wrap shut' + (first ? ' now' : '');
+  const open = () => { wrapT.forEach(clearTimeout); w.classList.add('open'); wrapT = [setTimeout(() => { w.className = 'wrap'; }, 1000)]; };
+  w.onclick = open;
+  wrapT.push(setTimeout(open, first ? 1900 : 2600));
+}
+if (NEWW) {
+  $('#announce').textContent = `Week ${W} results are in.`;
+  unwrap(true);
+  setInterval(() => { if (!paused) unwrap(false); }, CONFIG.unwrapMinutes * 60000);
+}
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => {});
 </script>
 
